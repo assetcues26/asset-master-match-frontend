@@ -53,9 +53,9 @@ Switch to the **JSON** tab and paste (or load a `.json` file with) the same body
 
 ## Input columns (Excel)
 
-`CustomerId`, `AssetName`, `AssetDescription`, `AssetType`, `PlantLocation`, `AssetClass`, `AssetClassId`, `Category`, `CategoryId`, `Cost`, `Count`
+`CustomerId`, `AssetId`, `StagingId`, `AssetName`, `AssetDescription`, `AssetType`, `PlantLocation`, `AssetClass`, `AssetClassId`, `Category`, `CategoryId`, `Cost`, `Count`
 
-Headers are matched case/space/underscore-insensitively. Extra columns (such as `UOM`, `AcquisitionDate`, `AssetNumber`) are passed through to the API and echoed back in results. Rows are grouped by `CustomerId` into `{ requests: [{ CustomerId, assets: [...] }] }`.
+Headers are matched case/space/underscore-insensitively (including `AssetID`, `StagingID`, and `staggingID`). `AssetId` and `StagingId` are passed through untouched (number or string) and always returned on every result row (`null` when omitted). Extra columns (such as `UOM`, `AcquisitionDate`, `AssetNumber`) are also passed through to the API and echoed back in results. Rows are grouped by `CustomerId` into `{ requests: [{ CustomerId, assets: [...] }] }`.
 
 ## Generated Make, Model & Wipe-path FAR attributes (output)
 

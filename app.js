@@ -27,6 +27,8 @@
 
   const CANONICAL_HEADERS = [
     "CustomerId",
+    "AssetId",
+    "StagingId",
     "AssetName",
     "AssetDescription",
     "AssetType",
@@ -41,9 +43,13 @@
 
   const REQUIRED_HEADERS = ["CustomerId", "AssetName"];
   const NUMERIC_HEADERS = ["CustomerId", "AssetClassId", "CategoryId", "Cost", "Count"];
+  /** Pass-through identifiers sent & echoed back untouched (number or string; null when blank). */
+  const PASSTHROUGH_HEADERS = ["AssetId", "StagingId"];
 
   const OUTPUT_PREFERRED_ORDER = [
     "CustomerId",
+    "AssetId",
+    "StagingId",
     "AssetName",
     "AssetDescription",
     "AssetType",
@@ -80,6 +86,8 @@
   const TEMPLATE_SAMPLE_ROWS = [
     {
       CustomerId: 1063,
+      AssetId: 5001,
+      StagingId: "STG-1001",
       AssetName: "KONE 1400 kgs",
       AssetDescription: "Passenger elevator 1400 kg capacity",
       AssetType: "PP&E",
@@ -93,6 +101,8 @@
     },
     {
       CustomerId: 1001,
+      AssetId: 5002,
+      StagingId: "STG-1002",
       AssetName: "Hp Probook 430 G9",
       AssetDescription: "Laptop computer",
       AssetType: "PP&E",
@@ -114,103 +124,103 @@
   const DEMO_RESPONSE = {
     results: [
       {
-        CustomerId: 1063, AssetName: "KONE 1400 kgs", AssetDescription: "Passenger elevator 1400 kg", AssetType: "PP&E",
+        CustomerId: 1063, AssetId: 5001, StagingId: "STG-1001", AssetName: "KONE 1400 kgs", AssetDescription: "Passenger elevator 1400 kg", AssetType: "PP&E",
         PlantLocation: "Flipkart Hub", AssetClass: "BUILDING", AssetClassId: 1000, Category: "BUILDING", CategoryId: 1014, Cost: 2200000, Count: 1,
         master: { AssetClass: "BUILDING", AssetClassId: 1000, Category: "ELEVATORS", CategoryId: 1102, SubCategory: "PASSENGER", SubCategoryId: 11021, MakeModel: "KONE", MakeModelId: null, Model: "1400 kgs", ModelId: null },
         MatchFound: "Y", MakeModelGenerated: "Y", ModelGenerated: "Y", SubCategoryGenerated: "N", Message: null,
       },
       {
-        CustomerId: 1063, AssetName: "KONE 1800 kgs", AssetDescription: "Passenger elevator 1800 kg", AssetType: "PP&E",
+        CustomerId: 1063, AssetId: 5002, StagingId: "STG-1002", AssetName: "KONE 1800 kgs", AssetDescription: "Passenger elevator 1800 kg", AssetType: "PP&E",
         PlantLocation: "Flipkart Hub", AssetClass: "BUILDING", AssetClassId: 1000, Category: "BUILDING", CategoryId: 1014, Cost: 2800000, Count: 1,
         master: { AssetClass: "BUILDING", AssetClassId: 1000, Category: "ELEVATORS", CategoryId: 1102, SubCategory: "PASSENGER", SubCategoryId: 11021, MakeModel: "KONE", MakeModelId: null, Model: "1800 kgs", ModelId: null },
         MatchFound: "Y", MakeModelGenerated: "Y", ModelGenerated: "Y", SubCategoryGenerated: "N", Message: null,
       },
       {
-        CustomerId: 1063, AssetName: "Schindler 3300", AssetDescription: "Machine-room-less elevator", AssetType: "PP&E",
+        CustomerId: 1063, AssetId: 5003, StagingId: null, AssetName: "Schindler 3300", AssetDescription: "Machine-room-less elevator", AssetType: "PP&E",
         PlantLocation: "Flipkart Hub", AssetClass: "BUILDING", AssetClassId: 1000, Category: "BUILDING", CategoryId: 1014, Cost: 3100000, Count: 2,
         master: { AssetClass: "BUILDING", AssetClassId: 1000, Category: "ELEVATORS", CategoryId: 1102, SubCategory: "PASSENGER", SubCategoryId: 11021, MakeModel: "Schindler", MakeModelId: 27503, Model: "3300", ModelId: 275031 },
         MatchFound: "Y", MakeModelGenerated: "N", ModelGenerated: "N", SubCategoryGenerated: "N", Message: null,
       },
       {
-        CustomerId: 1063, AssetName: "HVAC Chiller 200TR", AssetDescription: "Central cooling plant", AssetType: "PP&E",
+        CustomerId: 1063, AssetId: 5004, StagingId: "STG-1004", AssetName: "HVAC Chiller 200TR", AssetDescription: "Central cooling plant", AssetType: "PP&E",
         PlantLocation: "Flipkart Hub", AssetClass: "BUILDING", AssetClassId: 1000, Category: "HVAC", CategoryId: 1020, Cost: 4500000, Count: 1,
         master: { AssetClass: "BUILDING", AssetClassId: 1000, Category: "HVAC", CategoryId: 1020, SubCategory: "CHILLERS", SubCategoryId: 10201, MakeModel: "HVAC Chiller 200TR", MakeModelId: null, Model: null, ModelId: null },
         MatchFound: "Y", MakeModelGenerated: "Y", ModelGenerated: "N", SubCategoryGenerated: "N", Message: null,
       },
       {
-        CustomerId: 1063, AssetName: "Diesel Genset 500 kVA", AssetDescription: "Backup power", AssetType: "PP&E",
+        CustomerId: 1063, AssetId: 5005, StagingId: "STG-1005", AssetName: "Diesel Genset 500 kVA", AssetDescription: "Backup power", AssetType: "PP&E",
         PlantLocation: "Flipkart Hub", AssetClass: "BUILDING", AssetClassId: 1000, Category: "POWER", CategoryId: 1030, Cost: 1800000, Count: 1,
         master: { AssetClass: "BUILDING", AssetClassId: 1000, Category: "POWER", CategoryId: 1030, SubCategory: "GENERATORS", SubCategoryId: 10301, MakeModel: "Diesel Genset 500 kVA", MakeModelId: null, Model: null, ModelId: null },
         MatchFound: "Y", MakeModelGenerated: "Y", ModelGenerated: "N", SubCategoryGenerated: "N", Message: null,
       },
       {
-        CustomerId: 1063, AssetName: "Fire Pump Set", AssetDescription: "Fire suppression pump", AssetType: "PP&E",
+        CustomerId: 1063, AssetId: 5006, StagingId: "STG-1006", AssetName: "Fire Pump Set", AssetDescription: "Fire suppression pump", AssetType: "PP&E",
         PlantLocation: "Flipkart Hub", AssetClass: "BUILDING", AssetClassId: 1000, Category: "SAFETY", CategoryId: 1040, Cost: 650000, Count: 1,
         master: { AssetClass: "BUILDING", AssetClassId: 1000, Category: "SAFETY", CategoryId: 1040, SubCategory: "FIRE SYSTEMS", SubCategoryId: 10401, MakeModel: "Fire Pump Set", MakeModelId: null, Model: null, ModelId: null },
         MatchFound: "Y", MakeModelGenerated: "Y", ModelGenerated: "N", SubCategoryGenerated: "N", Message: null,
       },
       {
-        CustomerId: 1001, AssetName: "Hp Probook 430 G9", AssetDescription: "Business laptop", AssetType: "PP&E",
+        CustomerId: 1001, AssetId: 5007, StagingId: "STG-1007", AssetName: "Hp Probook 430 G9", AssetDescription: "Business laptop", AssetType: "PP&E",
         PlantLocation: "HQ Office", AssetClass: "IT EQUIPMENT", AssetClassId: 2000, Category: "COMPUTERS", CategoryId: 2010, Cost: 65000, Count: 10,
         master: { AssetClass: "IT EQUIPMENT", AssetClassId: 2000, Category: "COMPUTERS", CategoryId: 2010, SubCategory: "LAPTOPS", SubCategoryId: 20101, MakeModel: "HP", MakeModelId: null, Model: "ProBook 430 G9", ModelId: null },
         MatchFound: "Y", MakeModelGenerated: "Y", ModelGenerated: "Y", SubCategoryGenerated: "N", Message: null,
       },
       {
-        CustomerId: 1001, AssetName: "Dell OptiPlex 7090", AssetDescription: "Desktop PC", AssetType: "PP&E",
+        CustomerId: 1001, AssetId: 5008, StagingId: null, AssetName: "Dell OptiPlex 7090", AssetDescription: "Desktop PC", AssetType: "PP&E",
         PlantLocation: "HQ Office", AssetClass: "IT EQUIPMENT", AssetClassId: 2000, Category: "COMPUTERS", CategoryId: 2010, Cost: 48000, Count: 5,
         master: { AssetClass: "IT EQUIPMENT", AssetClassId: 2000, Category: "COMPUTERS", CategoryId: 2010, SubCategory: "DESKTOPS", SubCategoryId: 20102, MakeModel: "Dell", MakeModelId: 1031, Model: "OptiPlex 7090", ModelId: 10311 },
         MatchFound: "Y", MakeModelGenerated: "N", ModelGenerated: "N", SubCategoryGenerated: "N", Message: null,
       },
       {
-        CustomerId: 1001, AssetName: "Cisco Catalyst 9300", AssetDescription: "Network switch", AssetType: "PP&E",
+        CustomerId: 1001, AssetId: 5009, StagingId: "STG-1009", AssetName: "Cisco Catalyst 9300", AssetDescription: "Network switch", AssetType: "PP&E",
         PlantLocation: "HQ Office", AssetClass: "IT EQUIPMENT", AssetClassId: 2000, Category: "NETWORK", CategoryId: 2020, Cost: 320000, Count: 2,
         master: { AssetClass: "IT EQUIPMENT", AssetClassId: 2000, Category: "NETWORK", CategoryId: 2020, SubCategory: "SWITCHES", SubCategoryId: 20201, MakeModel: "Cisco", MakeModelId: null, Model: "Catalyst 9300", ModelId: null },
         MatchFound: "Y", MakeModelGenerated: "Y", ModelGenerated: "Y", SubCategoryGenerated: "N", Message: null,
       },
       {
-        CustomerId: 1001, AssetName: "APC Smart-UPS 3000VA", AssetDescription: "UPS battery backup", AssetType: "PP&E",
+        CustomerId: 1001, AssetId: 5010, StagingId: "STG-1010", AssetName: "APC Smart-UPS 3000VA", AssetDescription: "UPS battery backup", AssetType: "PP&E",
         PlantLocation: "HQ Office", AssetClass: "IT EQUIPMENT", AssetClassId: 2000, Category: "POWER", CategoryId: 2030, Cost: 95000, Count: 4,
         master: { AssetClass: "IT EQUIPMENT", AssetClassId: 2000, Category: "POWER", CategoryId: 2030, SubCategory: "UPS", SubCategoryId: 20301, MakeModel: "APC", MakeModelId: null, Model: "Smart-UPS 3000VA", ModelId: null },
         MatchFound: "Y", MakeModelGenerated: "Y", ModelGenerated: "Y", SubCategoryGenerated: "N", Message: null,
       },
       {
-        CustomerId: 1001, AssetName: "Epson EcoTank L3250", AssetDescription: "Inkjet printer", AssetType: "PP&E",
+        CustomerId: 1001, AssetId: 5011, StagingId: "STG-1011", AssetName: "Epson EcoTank L3250", AssetDescription: "Inkjet printer", AssetType: "PP&E",
         PlantLocation: "HQ Office", AssetClass: "IT EQUIPMENT", AssetClassId: 2000, Category: "PERIPHERALS", CategoryId: 2040, Cost: 18000, Count: 3,
         master: { AssetClass: "IT EQUIPMENT", AssetClassId: 2000, Category: "PERIPHERALS", CategoryId: 2040, SubCategory: "PRINTERS", SubCategoryId: 20401, MakeModel: "Epson", MakeModelId: null, Model: "EcoTank L3250", ModelId: null },
         MatchFound: "Y", MakeModelGenerated: "Y", ModelGenerated: "Y", SubCategoryGenerated: "N", Message: null,
       },
       {
-        CustomerId: 1299, AssetName: "Toyota Forklift 2.5T", AssetDescription: "Warehouse forklift", AssetType: "PP&E",
+        CustomerId: 1299, AssetId: 5012, StagingId: null, AssetName: "Toyota Forklift 2.5T", AssetDescription: "Warehouse forklift", AssetType: "PP&E",
         PlantLocation: "Warehouse A", AssetClass: "MATERIAL HANDLING", AssetClassId: 3000, Category: "FORKLIFTS", CategoryId: 3010, Cost: 1250000, Count: 2,
         master: { AssetClass: "MATERIAL HANDLING", AssetClassId: 3000, Category: "FORKLIFTS", CategoryId: 3010, SubCategory: "COUNTERBALANCE", SubCategoryId: 30101, MakeModel: "Toyota", MakeModelId: 1869, Model: "2.5T", ModelId: 18691 },
         MatchFound: "Y", MakeModelGenerated: "N", ModelGenerated: "N", SubCategoryGenerated: "N", Message: null,
       },
       {
-        CustomerId: 1299, AssetName: "Raymond Reach Truck", AssetDescription: "Narrow aisle truck", AssetType: "PP&E",
+        CustomerId: 1299, AssetId: 5013, StagingId: "STG-1013", AssetName: "Raymond Reach Truck", AssetDescription: "Narrow aisle truck", AssetType: "PP&E",
         PlantLocation: "Warehouse A", AssetClass: "MATERIAL HANDLING", AssetClassId: 3000, Category: "FORKLIFTS", CategoryId: 3010, Cost: 980000, Count: 1,
         master: { AssetClass: "MATERIAL HANDLING", AssetClassId: 3000, Category: "FORKLIFTS", CategoryId: 3010, SubCategory: "REACH", SubCategoryId: 30102, MakeModel: "Raymond", MakeModelId: null, Model: "Reach Truck", ModelId: null },
         MatchFound: "Y", MakeModelGenerated: "Y", ModelGenerated: "Y", SubCategoryGenerated: "N", Message: null,
       },
       {
-        CustomerId: 1299, AssetName: "Conveyor Belt 30m", AssetDescription: "Sortation conveyor", AssetType: "PP&E",
+        CustomerId: 1299, AssetId: 5014, StagingId: "STG-1014", AssetName: "Conveyor Belt 30m", AssetDescription: "Sortation conveyor", AssetType: "PP&E",
         PlantLocation: "Warehouse A", AssetClass: "MATERIAL HANDLING", AssetClassId: 3000, Category: "CONVEYORS", CategoryId: 3020, Cost: 750000, Count: 1,
         master: { AssetClass: "MATERIAL HANDLING", AssetClassId: 3000, Category: "CONVEYORS", CategoryId: 3020, SubCategory: "BELT", SubCategoryId: 30201, MakeModel: "Conveyor Belt 30m", MakeModelId: null, Model: null, ModelId: null },
         MatchFound: "Y", MakeModelGenerated: "Y", ModelGenerated: "N", SubCategoryGenerated: "N", Message: null,
       },
       {
-        CustomerId: 1299, AssetName: "Pallet Racking System", AssetDescription: "Selective racking", AssetType: "PP&E",
+        CustomerId: 1299, AssetId: 5015, StagingId: "STG-1015", AssetName: "Pallet Racking System", AssetDescription: "Selective racking", AssetType: "PP&E",
         PlantLocation: "Warehouse A", AssetClass: "MATERIAL HANDLING", AssetClassId: 3000, Category: "STORAGE", CategoryId: 3030, Cost: 420000, Count: 1,
         master: { AssetClass: "MATERIAL HANDLING", AssetClassId: 3000, Category: "STORAGE", CategoryId: 3030, SubCategory: "RACKING", SubCategoryId: 30301, MakeModel: "Pallet Racking System", MakeModelId: null, Model: null, ModelId: null },
         MatchFound: "Y", MakeModelGenerated: "Y", ModelGenerated: "N", SubCategoryGenerated: "N", Message: null,
       },
       {
-        CustomerId: 1299, AssetName: "Dock Leveler Hydraulic", AssetDescription: "Loading dock equipment", AssetType: "PP&E",
+        CustomerId: 1299, AssetId: 5016, StagingId: "STG-1016", AssetName: "Dock Leveler Hydraulic", AssetDescription: "Loading dock equipment", AssetType: "PP&E",
         PlantLocation: "Warehouse A", AssetClass: "MATERIAL HANDLING", AssetClassId: 3000, Category: "DOCK", CategoryId: 3040, Cost: 185000, Count: 4,
         master: { AssetClass: "MATERIAL HANDLING", AssetClassId: 3000, Category: "DOCK", CategoryId: 3040, SubCategory: "LEVELERS", SubCategoryId: 30401, MakeModel: "Dock Leveler Hydraulic", MakeModelId: null, Model: null, ModelId: null },
         MatchFound: "Y", MakeModelGenerated: "Y", ModelGenerated: "N", SubCategoryGenerated: "N", Message: null,
       },
       {
-        CustomerId: 1001, AssetName: "Apple MacBook Pro 14 M3", AssetDescription: "Executive laptop", AssetType: "PP&E",
+        CustomerId: 1001, AssetId: null, StagingId: "STG-1017", AssetName: "Apple MacBook Pro 14 M3", AssetDescription: "Executive laptop", AssetType: "PP&E",
         PlantLocation: "HQ Office", AssetClass: "IT EQUIPMENT", AssetClassId: 2000, Category: "COMPUTERS", CategoryId: 2010, Cost: 185000, Count: 1,
         master: {
           AssetClass: "IT EQUIPMENT", AssetClassId: 2000, Category: "COMPUTERS", CategoryId: 2010,
@@ -220,7 +230,7 @@
         MatchFound: "N", MakeModelGenerated: "Y", ModelGenerated: "Y", SubCategoryGenerated: "Y", Message: "No acceptable master match",
       },
       {
-        CustomerId: 1299, AssetName: "Industrial Hydraulic Oil 25 KG", AssetDescription: "Bulk maintenance lubricant drum", AssetType: "INVENTORY",
+        CustomerId: 1299, AssetId: null, StagingId: "STG-1018", AssetName: "Industrial Hydraulic Oil 25 KG", AssetDescription: "Bulk maintenance lubricant drum", AssetType: "INVENTORY",
         PlantLocation: "Warehouse A", AssetClass: "CONSUMABLES", AssetClassId: null, Category: "LUBRICANTS", CategoryId: null, Cost: 6500, Count: 25, UOM: "KG",
         master: {
           AssetClass: "CONSUMABLES", AssetClassId: null, Category: "LUBRICANTS", CategoryId: null,
@@ -365,7 +375,7 @@
   function normalizeHeader(raw) {
     if (raw == null) return "";
     const compact = String(raw).trim().toLowerCase().replace(/[\s_]+/g, "");
-    const map = {};
+    const map = { staggingid: "StagingId" };
     CANONICAL_HEADERS.forEach((h) => {
       map[h.toLowerCase()] = h;
     });
@@ -472,6 +482,15 @@
           return;
         }
 
+        if (PASSTHROUGH_HEADERS.includes(key)) {
+          if (isEmpty) {
+            row[key] = OPTIONAL_EMPTY;
+          } else {
+            row[key] = raw instanceof Date ? dateText(raw) : (typeof raw === "number" ? raw : String(raw).trim());
+          }
+          return;
+        }
+
         // strings
         if (isEmpty) {
           if (REQUIRED_HEADERS.includes(key)) {
@@ -564,7 +583,17 @@
         let rowHasError = false;
 
         Object.keys(asset).forEach((key) => {
-          if (key !== "CustomerId") row[key] = asset[key];
+          if (key === "CustomerId") return;
+          const compact = String(key).trim().toLowerCase().replace(/[\s_]+/g, "");
+          if (compact === "assetid") {
+            if (!Object.prototype.hasOwnProperty.call(row, "AssetId")) row.AssetId = asset[key];
+            return;
+          }
+          if (compact === "stagingid" || compact === "staggingid") {
+            if (!Object.prototype.hasOwnProperty.call(row, "StagingId")) row.StagingId = asset[key];
+            return;
+          }
+          row[key] = asset[key];
         });
 
         if (asset.AssetName == null || String(asset.AssetName).trim() === "") {
