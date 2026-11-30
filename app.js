@@ -54,6 +54,7 @@
     "CategoryId",
     "Cost",
     "Count",
+    "UOM",
     "master.AssetClass",
     "master.AssetClassId",
     "master.Category",
@@ -64,8 +65,13 @@
     "master.MakeModelId",
     "master.Model",
     "master.ModelId",
+    "master.AuditIndicator",
+    "master.TrackingMethod",
+    "master.AuditMethod",
+    "master.Split",
     "MatchFound",
     "MakeModelGenerated",
+    "ModelGenerated",
     "SubCategoryGenerated",
     "Message",
     "Error",
@@ -101,106 +107,127 @@
   ];
 
   /**
-   * Embedded demo response (16 results / 3 customers) for offline UI testing.
-   * Mirrors the sample contract: 3 exact matches (MakeModelGenerated=N), 13 generated.
+   * Embedded demo response (18 results / 3 customers) for offline UI testing.
+   * Mirrors the API contract: 3 exact matches (MakeModelGenerated=N), 13 partial matches,
+   * and 2 unmatched wipe-generated rows carrying FAR tracking & Split attributes.
    */
   const DEMO_RESPONSE = {
     results: [
       {
         CustomerId: 1063, AssetName: "KONE 1400 kgs", AssetDescription: "Passenger elevator 1400 kg", AssetType: "PP&E",
         PlantLocation: "Flipkart Hub", AssetClass: "BUILDING", AssetClassId: 1000, Category: "BUILDING", CategoryId: 1014, Cost: 2200000, Count: 1,
-        master: { AssetClass: "BUILDING", AssetClassId: 1000, Category: "ELEVATORS", CategoryId: 1102, SubCategory: "PASSENGER", SubCategoryId: 11021, MakeModel: "KONE 1400 kgs", MakeModelId: null, Model: null, ModelId: null },
-        MatchFound: "Y", MakeModelGenerated: "Y", Message: null,
+        master: { AssetClass: "BUILDING", AssetClassId: 1000, Category: "ELEVATORS", CategoryId: 1102, SubCategory: "PASSENGER", SubCategoryId: 11021, MakeModel: "KONE", MakeModelId: null, Model: "1400 kgs", ModelId: null },
+        MatchFound: "Y", MakeModelGenerated: "Y", ModelGenerated: "Y", SubCategoryGenerated: "N", Message: null,
       },
       {
         CustomerId: 1063, AssetName: "KONE 1800 kgs", AssetDescription: "Passenger elevator 1800 kg", AssetType: "PP&E",
         PlantLocation: "Flipkart Hub", AssetClass: "BUILDING", AssetClassId: 1000, Category: "BUILDING", CategoryId: 1014, Cost: 2800000, Count: 1,
-        master: { AssetClass: "BUILDING", AssetClassId: 1000, Category: "ELEVATORS", CategoryId: 1102, SubCategory: "PASSENGER", SubCategoryId: 11021, MakeModel: "KONE 1800 kgs", MakeModelId: null, Model: null, ModelId: null },
-        MatchFound: "Y", MakeModelGenerated: "Y", Message: null,
+        master: { AssetClass: "BUILDING", AssetClassId: 1000, Category: "ELEVATORS", CategoryId: 1102, SubCategory: "PASSENGER", SubCategoryId: 11021, MakeModel: "KONE", MakeModelId: null, Model: "1800 kgs", ModelId: null },
+        MatchFound: "Y", MakeModelGenerated: "Y", ModelGenerated: "Y", SubCategoryGenerated: "N", Message: null,
       },
       {
         CustomerId: 1063, AssetName: "Schindler 3300", AssetDescription: "Machine-room-less elevator", AssetType: "PP&E",
         PlantLocation: "Flipkart Hub", AssetClass: "BUILDING", AssetClassId: 1000, Category: "BUILDING", CategoryId: 1014, Cost: 3100000, Count: 2,
-        master: { AssetClass: "BUILDING", AssetClassId: 1000, Category: "ELEVATORS", CategoryId: 1102, SubCategory: "PASSENGER", SubCategoryId: 11021, MakeModel: "Schindler 3300", MakeModelId: 27503, Model: "3300", ModelId: 275031 },
-        MatchFound: "Y", MakeModelGenerated: "N", Message: null,
+        master: { AssetClass: "BUILDING", AssetClassId: 1000, Category: "ELEVATORS", CategoryId: 1102, SubCategory: "PASSENGER", SubCategoryId: 11021, MakeModel: "Schindler", MakeModelId: 27503, Model: "3300", ModelId: 275031 },
+        MatchFound: "Y", MakeModelGenerated: "N", ModelGenerated: "N", SubCategoryGenerated: "N", Message: null,
       },
       {
         CustomerId: 1063, AssetName: "HVAC Chiller 200TR", AssetDescription: "Central cooling plant", AssetType: "PP&E",
         PlantLocation: "Flipkart Hub", AssetClass: "BUILDING", AssetClassId: 1000, Category: "HVAC", CategoryId: 1020, Cost: 4500000, Count: 1,
         master: { AssetClass: "BUILDING", AssetClassId: 1000, Category: "HVAC", CategoryId: 1020, SubCategory: "CHILLERS", SubCategoryId: 10201, MakeModel: "HVAC Chiller 200TR", MakeModelId: null, Model: null, ModelId: null },
-        MatchFound: "Y", MakeModelGenerated: "Y", Message: null,
+        MatchFound: "Y", MakeModelGenerated: "Y", ModelGenerated: "N", SubCategoryGenerated: "N", Message: null,
       },
       {
         CustomerId: 1063, AssetName: "Diesel Genset 500 kVA", AssetDescription: "Backup power", AssetType: "PP&E",
         PlantLocation: "Flipkart Hub", AssetClass: "BUILDING", AssetClassId: 1000, Category: "POWER", CategoryId: 1030, Cost: 1800000, Count: 1,
         master: { AssetClass: "BUILDING", AssetClassId: 1000, Category: "POWER", CategoryId: 1030, SubCategory: "GENERATORS", SubCategoryId: 10301, MakeModel: "Diesel Genset 500 kVA", MakeModelId: null, Model: null, ModelId: null },
-        MatchFound: "Y", MakeModelGenerated: "Y", Message: null,
+        MatchFound: "Y", MakeModelGenerated: "Y", ModelGenerated: "N", SubCategoryGenerated: "N", Message: null,
       },
       {
         CustomerId: 1063, AssetName: "Fire Pump Set", AssetDescription: "Fire suppression pump", AssetType: "PP&E",
         PlantLocation: "Flipkart Hub", AssetClass: "BUILDING", AssetClassId: 1000, Category: "SAFETY", CategoryId: 1040, Cost: 650000, Count: 1,
         master: { AssetClass: "BUILDING", AssetClassId: 1000, Category: "SAFETY", CategoryId: 1040, SubCategory: "FIRE SYSTEMS", SubCategoryId: 10401, MakeModel: "Fire Pump Set", MakeModelId: null, Model: null, ModelId: null },
-        MatchFound: "Y", MakeModelGenerated: "Y", Message: null,
+        MatchFound: "Y", MakeModelGenerated: "Y", ModelGenerated: "N", SubCategoryGenerated: "N", Message: null,
       },
       {
         CustomerId: 1001, AssetName: "Hp Probook 430 G9", AssetDescription: "Business laptop", AssetType: "PP&E",
         PlantLocation: "HQ Office", AssetClass: "IT EQUIPMENT", AssetClassId: 2000, Category: "COMPUTERS", CategoryId: 2010, Cost: 65000, Count: 10,
-        master: { AssetClass: "IT EQUIPMENT", AssetClassId: 2000, Category: "COMPUTERS", CategoryId: 2010, SubCategory: "LAPTOPS", SubCategoryId: 20101, MakeModel: "Hp Probook 430 G9", MakeModelId: null, Model: null, ModelId: null },
-        MatchFound: "Y", MakeModelGenerated: "Y", Message: null,
+        master: { AssetClass: "IT EQUIPMENT", AssetClassId: 2000, Category: "COMPUTERS", CategoryId: 2010, SubCategory: "LAPTOPS", SubCategoryId: 20101, MakeModel: "HP", MakeModelId: null, Model: "ProBook 430 G9", ModelId: null },
+        MatchFound: "Y", MakeModelGenerated: "Y", ModelGenerated: "Y", SubCategoryGenerated: "N", Message: null,
       },
       {
         CustomerId: 1001, AssetName: "Dell OptiPlex 7090", AssetDescription: "Desktop PC", AssetType: "PP&E",
         PlantLocation: "HQ Office", AssetClass: "IT EQUIPMENT", AssetClassId: 2000, Category: "COMPUTERS", CategoryId: 2010, Cost: 48000, Count: 5,
-        master: { AssetClass: "IT EQUIPMENT", AssetClassId: 2000, Category: "COMPUTERS", CategoryId: 2010, SubCategory: "DESKTOPS", SubCategoryId: 20102, MakeModel: "Dell OptiPlex 7090", MakeModelId: 1031, Model: "OptiPlex 7090", ModelId: 10311 },
-        MatchFound: "Y", MakeModelGenerated: "N", Message: null,
+        master: { AssetClass: "IT EQUIPMENT", AssetClassId: 2000, Category: "COMPUTERS", CategoryId: 2010, SubCategory: "DESKTOPS", SubCategoryId: 20102, MakeModel: "Dell", MakeModelId: 1031, Model: "OptiPlex 7090", ModelId: 10311 },
+        MatchFound: "Y", MakeModelGenerated: "N", ModelGenerated: "N", SubCategoryGenerated: "N", Message: null,
       },
       {
         CustomerId: 1001, AssetName: "Cisco Catalyst 9300", AssetDescription: "Network switch", AssetType: "PP&E",
         PlantLocation: "HQ Office", AssetClass: "IT EQUIPMENT", AssetClassId: 2000, Category: "NETWORK", CategoryId: 2020, Cost: 320000, Count: 2,
-        master: { AssetClass: "IT EQUIPMENT", AssetClassId: 2000, Category: "NETWORK", CategoryId: 2020, SubCategory: "SWITCHES", SubCategoryId: 20201, MakeModel: "Cisco Catalyst 9300", MakeModelId: null, Model: null, ModelId: null },
-        MatchFound: "Y", MakeModelGenerated: "Y", Message: null,
+        master: { AssetClass: "IT EQUIPMENT", AssetClassId: 2000, Category: "NETWORK", CategoryId: 2020, SubCategory: "SWITCHES", SubCategoryId: 20201, MakeModel: "Cisco", MakeModelId: null, Model: "Catalyst 9300", ModelId: null },
+        MatchFound: "Y", MakeModelGenerated: "Y", ModelGenerated: "Y", SubCategoryGenerated: "N", Message: null,
       },
       {
         CustomerId: 1001, AssetName: "APC Smart-UPS 3000VA", AssetDescription: "UPS battery backup", AssetType: "PP&E",
         PlantLocation: "HQ Office", AssetClass: "IT EQUIPMENT", AssetClassId: 2000, Category: "POWER", CategoryId: 2030, Cost: 95000, Count: 4,
-        master: { AssetClass: "IT EQUIPMENT", AssetClassId: 2000, Category: "POWER", CategoryId: 2030, SubCategory: "UPS", SubCategoryId: 20301, MakeModel: "APC Smart-UPS 3000VA", MakeModelId: null, Model: null, ModelId: null },
-        MatchFound: "Y", MakeModelGenerated: "Y", Message: null,
+        master: { AssetClass: "IT EQUIPMENT", AssetClassId: 2000, Category: "POWER", CategoryId: 2030, SubCategory: "UPS", SubCategoryId: 20301, MakeModel: "APC", MakeModelId: null, Model: "Smart-UPS 3000VA", ModelId: null },
+        MatchFound: "Y", MakeModelGenerated: "Y", ModelGenerated: "Y", SubCategoryGenerated: "N", Message: null,
       },
       {
         CustomerId: 1001, AssetName: "Epson EcoTank L3250", AssetDescription: "Inkjet printer", AssetType: "PP&E",
         PlantLocation: "HQ Office", AssetClass: "IT EQUIPMENT", AssetClassId: 2000, Category: "PERIPHERALS", CategoryId: 2040, Cost: 18000, Count: 3,
-        master: { AssetClass: "IT EQUIPMENT", AssetClassId: 2000, Category: "PERIPHERALS", CategoryId: 2040, SubCategory: "PRINTERS", SubCategoryId: 20401, MakeModel: "Epson EcoTank L3250", MakeModelId: null, Model: null, ModelId: null },
-        MatchFound: "Y", MakeModelGenerated: "Y", Message: null,
+        master: { AssetClass: "IT EQUIPMENT", AssetClassId: 2000, Category: "PERIPHERALS", CategoryId: 2040, SubCategory: "PRINTERS", SubCategoryId: 20401, MakeModel: "Epson", MakeModelId: null, Model: "EcoTank L3250", ModelId: null },
+        MatchFound: "Y", MakeModelGenerated: "Y", ModelGenerated: "Y", SubCategoryGenerated: "N", Message: null,
       },
       {
         CustomerId: 1299, AssetName: "Toyota Forklift 2.5T", AssetDescription: "Warehouse forklift", AssetType: "PP&E",
         PlantLocation: "Warehouse A", AssetClass: "MATERIAL HANDLING", AssetClassId: 3000, Category: "FORKLIFTS", CategoryId: 3010, Cost: 1250000, Count: 2,
-        master: { AssetClass: "MATERIAL HANDLING", AssetClassId: 3000, Category: "FORKLIFTS", CategoryId: 3010, SubCategory: "COUNTERBALANCE", SubCategoryId: 30101, MakeModel: "Toyota Forklift 2.5T", MakeModelId: 1869, Model: "2.5T", ModelId: 18691 },
-        MatchFound: "Y", MakeModelGenerated: "N", Message: null,
+        master: { AssetClass: "MATERIAL HANDLING", AssetClassId: 3000, Category: "FORKLIFTS", CategoryId: 3010, SubCategory: "COUNTERBALANCE", SubCategoryId: 30101, MakeModel: "Toyota", MakeModelId: 1869, Model: "2.5T", ModelId: 18691 },
+        MatchFound: "Y", MakeModelGenerated: "N", ModelGenerated: "N", SubCategoryGenerated: "N", Message: null,
       },
       {
         CustomerId: 1299, AssetName: "Raymond Reach Truck", AssetDescription: "Narrow aisle truck", AssetType: "PP&E",
         PlantLocation: "Warehouse A", AssetClass: "MATERIAL HANDLING", AssetClassId: 3000, Category: "FORKLIFTS", CategoryId: 3010, Cost: 980000, Count: 1,
-        master: { AssetClass: "MATERIAL HANDLING", AssetClassId: 3000, Category: "FORKLIFTS", CategoryId: 3010, SubCategory: "REACH", SubCategoryId: 30102, MakeModel: "Raymond Reach Truck", MakeModelId: null, Model: null, ModelId: null },
-        MatchFound: "Y", MakeModelGenerated: "Y", Message: null,
+        master: { AssetClass: "MATERIAL HANDLING", AssetClassId: 3000, Category: "FORKLIFTS", CategoryId: 3010, SubCategory: "REACH", SubCategoryId: 30102, MakeModel: "Raymond", MakeModelId: null, Model: "Reach Truck", ModelId: null },
+        MatchFound: "Y", MakeModelGenerated: "Y", ModelGenerated: "Y", SubCategoryGenerated: "N", Message: null,
       },
       {
         CustomerId: 1299, AssetName: "Conveyor Belt 30m", AssetDescription: "Sortation conveyor", AssetType: "PP&E",
         PlantLocation: "Warehouse A", AssetClass: "MATERIAL HANDLING", AssetClassId: 3000, Category: "CONVEYORS", CategoryId: 3020, Cost: 750000, Count: 1,
         master: { AssetClass: "MATERIAL HANDLING", AssetClassId: 3000, Category: "CONVEYORS", CategoryId: 3020, SubCategory: "BELT", SubCategoryId: 30201, MakeModel: "Conveyor Belt 30m", MakeModelId: null, Model: null, ModelId: null },
-        MatchFound: "Y", MakeModelGenerated: "Y", Message: null,
+        MatchFound: "Y", MakeModelGenerated: "Y", ModelGenerated: "N", SubCategoryGenerated: "N", Message: null,
       },
       {
         CustomerId: 1299, AssetName: "Pallet Racking System", AssetDescription: "Selective racking", AssetType: "PP&E",
         PlantLocation: "Warehouse A", AssetClass: "MATERIAL HANDLING", AssetClassId: 3000, Category: "STORAGE", CategoryId: 3030, Cost: 420000, Count: 1,
         master: { AssetClass: "MATERIAL HANDLING", AssetClassId: 3000, Category: "STORAGE", CategoryId: 3030, SubCategory: "RACKING", SubCategoryId: 30301, MakeModel: "Pallet Racking System", MakeModelId: null, Model: null, ModelId: null },
-        MatchFound: "Y", MakeModelGenerated: "Y", Message: null,
+        MatchFound: "Y", MakeModelGenerated: "Y", ModelGenerated: "N", SubCategoryGenerated: "N", Message: null,
       },
       {
         CustomerId: 1299, AssetName: "Dock Leveler Hydraulic", AssetDescription: "Loading dock equipment", AssetType: "PP&E",
         PlantLocation: "Warehouse A", AssetClass: "MATERIAL HANDLING", AssetClassId: 3000, Category: "DOCK", CategoryId: 3040, Cost: 185000, Count: 4,
         master: { AssetClass: "MATERIAL HANDLING", AssetClassId: 3000, Category: "DOCK", CategoryId: 3040, SubCategory: "LEVELERS", SubCategoryId: 30401, MakeModel: "Dock Leveler Hydraulic", MakeModelId: null, Model: null, ModelId: null },
-        MatchFound: "Y", MakeModelGenerated: "Y", Message: null,
+        MatchFound: "Y", MakeModelGenerated: "Y", ModelGenerated: "N", SubCategoryGenerated: "N", Message: null,
+      },
+      {
+        CustomerId: 1001, AssetName: "Apple MacBook Pro 14 M3", AssetDescription: "Executive laptop", AssetType: "PP&E",
+        PlantLocation: "HQ Office", AssetClass: "IT EQUIPMENT", AssetClassId: 2000, Category: "COMPUTERS", CategoryId: 2010, Cost: 185000, Count: 1,
+        master: {
+          AssetClass: "IT EQUIPMENT", AssetClassId: 2000, Category: "COMPUTERS", CategoryId: 2010,
+          SubCategory: "Laptop", SubCategoryId: null, MakeModel: "Apple", MakeModelId: null, Model: "MacBook Pro 14 M3", ModelId: null,
+          AuditIndicator: "Yes", TrackingMethod: "Active Tracking", AuditMethod: "End Point Management", Split: "Y",
+        },
+        MatchFound: "N", MakeModelGenerated: "Y", ModelGenerated: "Y", SubCategoryGenerated: "Y", Message: "No acceptable master match",
+      },
+      {
+        CustomerId: 1299, AssetName: "Industrial Hydraulic Oil 25 KG", AssetDescription: "Bulk maintenance lubricant drum", AssetType: "INVENTORY",
+        PlantLocation: "Warehouse A", AssetClass: "CONSUMABLES", AssetClassId: null, Category: "LUBRICANTS", CategoryId: null, Cost: 6500, Count: 25, UOM: "KG",
+        master: {
+          AssetClass: "CONSUMABLES", AssetClassId: null, Category: "LUBRICANTS", CategoryId: null,
+          SubCategory: "Hydraulic Lubricant", SubCategoryId: null, MakeModel: "Industrial Hydraulic Oil", MakeModelId: null, Model: null, ModelId: null,
+          AuditIndicator: "No", TrackingMethod: null, AuditMethod: null, Split: "N",
+        },
+        MatchFound: "N", MakeModelGenerated: "Y", ModelGenerated: "N", SubCategoryGenerated: "Y", Message: "No master data candidates found",
       },
     ],
   };
@@ -903,8 +930,11 @@
       });
 
       const genCol = columns.indexOf("MakeModelGenerated") + 1;
+      const modelGenCol = columns.indexOf("ModelGenerated") + 1;
       const subCatGenCol = columns.indexOf("SubCategoryGenerated") + 1;
       const matchCol = columns.indexOf("MatchFound") + 1;
+      const splitCol = columns.indexOf("master.Split") + 1;
+      const auditIndCol = columns.indexOf("master.AuditIndicator") + 1;
       const errorCol = columns.indexOf("Error") + 1;
       const costCol = columns.indexOf("Cost") + 1;
 
@@ -920,7 +950,7 @@
         if (typeof cell.value === "number") cell.numFmt = "#,##0";
       }
 
-      [genCol, subCatGenCol].forEach((colIdx) => {
+      [genCol, modelGenCol, subCatGenCol].forEach((colIdx) => {
         if (colIdx <= 0) return;
         const cell = row.getCell(colIdx);
         if (cell.value === "Y") {
@@ -929,6 +959,24 @@
           cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFD1FAE5" } };
         }
       });
+      if (splitCol > 0) {
+        const cell = row.getCell(splitCol);
+        if (cell.value === "Y") {
+          cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFD1FAE5" } };
+        } else if (cell.value === "N") {
+          cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFFEF3C7" } };
+        }
+      }
+      if (auditIndCol > 0) {
+        const cell = row.getCell(auditIndCol);
+        if (cell.value === "Yes") {
+          cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFD1FAE5" } };
+        } else if (cell.value === "No") {
+          cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFFEF3C7" } };
+        } else if (cell.value === "Not defined") {
+          cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF1F4F9" } };
+        }
+      }
       if (matchCol > 0) {
         const cell = row.getCell(matchCol);
         if (cell.value === "N") {
@@ -1169,7 +1217,18 @@
       $("#btnProcess").disabled = state.validRows.length === 0;
     }
 
-    // Preview table (paginated)
+    // Preview table (paginated) — include any extra pass-through columns (e.g. UOM)
+    const extraPreviewCols = [];
+    const extraSeen = new Set(CANONICAL_HEADERS);
+    state.validRows.forEach((row) => {
+      Object.keys(row).forEach((k) => {
+        if (k.startsWith("__") || extraSeen.has(k)) return;
+        extraSeen.add(k);
+        extraPreviewCols.push(k);
+      });
+    });
+    const previewCols = [...CANONICAL_HEADERS, ...extraPreviewCols];
+
     const table = $("#previewTable");
     const thead = table.querySelector("thead");
     const tbody = table.querySelector("tbody");
@@ -1177,7 +1236,7 @@
     clearChildren(tbody);
 
     const headRow = el("tr");
-    CANONICAL_HEADERS.forEach((h) => headRow.appendChild(el("th", { text: h })));
+    previewCols.forEach((h) => headRow.appendChild(el("th", { text: h })));
     thead.appendChild(headRow);
 
     const total = state.validRows.length;
@@ -1186,7 +1245,7 @@
     const slice = state.validRows.slice(info.start, info.end);
     slice.forEach((row) => {
       const tr = el("tr");
-      CANONICAL_HEADERS.forEach((h) => {
+      previewCols.forEach((h) => {
         const v = row[h];
         tr.appendChild(el("td", { text: v == null ? "" : String(v), title: v == null ? "" : String(v) }));
       });
@@ -1222,6 +1281,7 @@
   function summarizeResults(results) {
     let matched = 0;
     let generated = 0;
+    let modelGenerated = 0;
     let existing = 0;
     let subCategoryGenerated = 0;
     let notFound = 0;
@@ -1230,12 +1290,14 @@
       else matched += 1;
       if (r.MakeModelGenerated === "Y") generated += 1;
       else if (r.MakeModelGenerated === "N") existing += 1;
+      if (r.ModelGenerated === "Y") modelGenerated += 1;
       if (r.SubCategoryGenerated === "Y") subCategoryGenerated += 1;
     });
     return {
       total: (results || []).length,
       matched,
       generated,
+      modelGenerated,
       existing,
       subCategoryGenerated,
       notFound,
@@ -1250,6 +1312,7 @@
       { label: "Total", value: stats.total, cls: "" },
       { label: "Matched", value: stats.matched, cls: "stat-card--matched" },
       { label: "Generated MakeModel", value: stats.generated, cls: "stat-card--generated" },
+      { label: "Generated Model", value: stats.modelGenerated, cls: "stat-card--generated" },
       { label: "Generated SubCategory", value: stats.subCategoryGenerated, cls: "stat-card--subcat-generated" },
       { label: "Existing MakeModel", value: stats.existing, cls: "stat-card--existing" },
       { label: "Not Found", value: stats.notFound, cls: "stat-card--notfound" },
@@ -1284,9 +1347,14 @@
         const v = flat[h];
         const td = el("td");
         if (
-          h === "MatchFound" ||
-          h === "MakeModelGenerated" ||
-          h === "SubCategoryGenerated" ||
+          ((
+            h === "MatchFound" ||
+            h === "MakeModelGenerated" ||
+            h === "ModelGenerated" ||
+            h === "SubCategoryGenerated" ||
+            h === "master.Split" ||
+            h === "master.AuditIndicator"
+          ) && v != null && v !== "") ||
           (h === "Error" && v != null)
         ) {
           const badge = el("span", {
@@ -1319,9 +1387,21 @@
   }
 
   function badgeClass(field, value) {
-    if (field === "MakeModelGenerated" || field === "SubCategoryGenerated") {
+    if (
+      field === "MakeModelGenerated" ||
+      field === "ModelGenerated" ||
+      field === "SubCategoryGenerated"
+    ) {
       if (value === "Y") return "badge badge--amber";
       if (value === "N") return "badge badge--green";
+    }
+    if (field === "master.Split") {
+      if (value === "Y") return "badge badge--green";
+      if (value === "N") return "badge badge--amber";
+    }
+    if (field === "master.AuditIndicator") {
+      if (value === "Yes") return "badge badge--green";
+      if (value === "No") return "badge badge--amber";
     }
     if (field === "MatchFound") {
       if (value === "Y") return "badge badge--y";

@@ -55,7 +55,12 @@ Switch to the **JSON** tab and paste (or load a `.json` file with) the same body
 
 `CustomerId`, `AssetName`, `AssetDescription`, `AssetType`, `PlantLocation`, `AssetClass`, `AssetClassId`, `Category`, `CategoryId`, `Cost`, `Count`
 
-Headers are matched case/space/underscore-insensitively. Rows are grouped by `CustomerId` into `{ requests: [{ CustomerId, assets: [...] }] }`.
+Headers are matched case/space/underscore-insensitively. Extra columns (such as `UOM`, `AcquisitionDate`, `AssetNumber`) are passed through to the API and echoed back in results. Rows are grouped by `CustomerId` into `{ requests: [{ CustomerId, assets: [...] }] }`.
+
+## Generated Make, Model & Wipe-path FAR attributes (output)
+
+- When `MakeModelGenerated` is `"Y"` (either on a partial match `MatchFound: "Y"` or full wipe `MatchFound: "N"`), the API splits brand/manufacturer (`master.MakeModel`) from product model (`master.Model`, `ModelId: null`) and sets `ModelGenerated: "Y"` when a product model exists (`"N"` when unbranded).
+- When an asset does not match any existing master record (`MatchFound: "N"`, `Error` absent), the API also generates `master.AuditIndicator`, `master.TrackingMethod`, `master.AuditMethod`, and `master.Split` alongside `master.SubCategory`. These columns appear automatically in the results table and Excel export right after `master.ModelId`, and remain blank on matched (`MatchFound: "Y"`) or error rows.
 
 ## Files
 
